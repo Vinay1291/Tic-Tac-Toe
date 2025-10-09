@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tictactoe/resources/socket_methods.dart';
 import 'package:tictactoe/responsive/responsive.dart';
 import 'package:tictactoe/widgets/custome_button.dart';
 import 'package:tictactoe/widgets/custome_text.dart';
@@ -14,6 +15,13 @@ class CreateRoomScreen extends StatefulWidget {
 
 class _CreateRoomScreenState extends State<CreateRoomScreen> {
   final TextEditingController _nameController = TextEditingController();
+  final SocketMethods _socketMethods = SocketMethods();
+
+  @override
+  void initState() {
+    super.initState();
+    _socketMethods.createRoomSuccessListener(context);
+  }
 
   @override
   void dispose() {
@@ -49,7 +57,10 @@ class _CreateRoomScreenState extends State<CreateRoomScreen> {
                 hintText: 'Enter You Nickname',
               ),
               SizedBox(height: size.height * 0.05),
-              CustomeButton(onTap: () {}, text: 'Create'),
+              CustomeButton(
+                onTap: () => _socketMethods.createRoom(_nameController.text),
+                text: 'Create',
+              ),
             ],
           ),
         ),
